@@ -16,6 +16,7 @@ export default function App() {
   const [mode, setMode] = useState('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState('Checking your session…');
   const [busy, setBusy] = useState(false);
 
@@ -34,6 +35,7 @@ export default function App() {
       const data = await request(`/${mode}`, { method: 'POST', body: JSON.stringify({ email, password }) });
       setUser(data.user);
       setPassword('');
+      setShowPassword(false);
     } catch (error) {
       setMessage(error.message);
     } finally {
@@ -64,10 +66,18 @@ export default function App() {
       <p className="subtle">Use your email and password to {mode === 'login' ? 'sign in' : 'create an account'}.</p>
       <form onSubmit={submit}>
         <label>Email<input type="email" autoComplete="email" required maxLength="254" value={email} onChange={event => setEmail(event.target.value)} /></label>
-        <label>Password<input type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength="8" maxLength="128" value={password} onChange={event => setPassword(event.target.value)} /></label>
+        <label>Password
+          <span className="password-field">
+            <input type={showPassword ? 'text' : 'password'} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength="8" maxLength="128" value={password} onChange={event => setPassword(event.target.value)} />
+            <button type="button" className="visibility-toggle" aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </span>
+          {mode === 'register' && <span className="hint">Use 8–128 characters.</span>}
+        </label>
         <button className="primary" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
       </form>
-      <button className="switch" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setMessage(''); }}>
+      <button className="switch" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setMessage(''); setShowPassword(false); }}>
         {mode === 'login' ? 'Need an account? Register' : 'Already registered? Sign in'}
       </button>
     </>}

@@ -7,8 +7,12 @@ h1 { margin: .4rem 0; font-size: 2rem; }
 form { display: grid; gap: 1rem; margin-top: 1.5rem; }
 label { display: grid; gap: .45rem; font-size: .9rem; font-weight: 600; }
 input { width: 100%; padding: .8rem; border: 1px solid #d5daea; border-radius: 9px; font: inherit; }
+.password-field { display: flex; align-items: center; gap: .5rem; }
+.password-field input { min-width: 0; flex: 1; }
 button { width: 100%; padding: .8rem; border: 0; border-radius: 9px; font: inherit; font-weight: 700; cursor: pointer; }
 button:disabled { opacity: .65; cursor: wait; }
 .primary { margin-top: .25rem; background: #555ed3; color: white; }
+.visibility-toggle { width: auto; padding: .6rem; background: #f0f1fc; color: #4a52bb; }
+.hint { color: #68728a; font-size: .8rem; font-weight: 400; }
 .switch { margin-top: 1rem; background: transparent; color: #4a52bb; }
 .message { min-height: 1.4em; color: #a33b45; font-size: .9rem; }
